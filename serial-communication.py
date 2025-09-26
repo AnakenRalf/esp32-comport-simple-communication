@@ -8,11 +8,11 @@ ser = serial.Serial(
     parity=serial.PARITY_NONE,
     stopbits=serial.STOPBITS_ONE,
     bytesize=serial.EIGHTBITS,
-    timeout=0.1  # Reduced timeout for faster reads
+    timeout=0.2  
 )
 
 try:
-    print("Connected to COM3. Type 'on', 'off', 'status', or 'exit'.")
+    print("Connected to COM3.\n Type:\n '1' for led ON,\n '0' for led OFF,\n '5' for check led STATUS, \n 'exit' to close COM port communication.")
     print("Press Enter to send. Responses from ESP32 will be shown.")
 
     # Clear initial buffer and read boot messages

@@ -40,7 +40,7 @@ fn main() {
         Err(_e) => return, // Early return on UART error
     };
 
-    if uart.write(b"ESP32 Ready\r\n").is_err() {
+    if uart.write(b"ESP32 Ready\r\nAvailable commands: 1 - ON, 0 - OFF, 5 - Status\r\n").is_err() {
         return; // Early return if initial write fails
     }
 
@@ -85,15 +85,15 @@ fn main() {
                         let _ = uart.write(b"\r\n");
 
                         match trimmed {
-                            "on" => {
+                            "1" => {
                                 let _ = led.set_high();
                                 let _ = uart.write(b"Command: ON, LED ON\r\n");
                             }
-                            "off" => {
+                            "0" => {
                                 let _ = led.set_low();
                                 let _ = uart.write(b"Command: OFF, LED OFF\r\n");
                             }
-                            "status" => {
+                            "5" => {
                                 let state = if led.is_set_high() {
                                     "ON\r\n"
                                 } else {
