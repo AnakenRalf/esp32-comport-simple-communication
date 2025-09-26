@@ -8,14 +8,14 @@ use esp_idf_sys as _;
 fn main() {
     esp_idf_svc::sys::link_patches();
 
-    // 🔹 Peripherals
+    // Peripherals init
     let peripherals = match Peripherals::take() {
         Ok(p) => p,
         Err(_e) => return,
     };
     let pins = peripherals.pins;
 
-    // 🔹 LED on GPIO2
+    // LED on GPIO5
     let mut led = match PinDriver::output(pins.gpio5) {
         Ok(driver) => driver,
         Err(_e) => return,
@@ -26,7 +26,7 @@ fn main() {
 
     let delay = Delay::new_default();
 
-    // 🔹 UART0 = USB serial (TX=GPIO1, RX=GPIO3)
+    // UART0 = USB serial (TX=GPIO1, RX=GPIO3)
     let config = UartConfig::new().baudrate(Hertz(115200));
     let uart = match UartDriver::new(
         peripherals.uart0,
@@ -44,7 +44,7 @@ fn main() {
         return; // Early return if initial write fails
     }
 
-    // 🔹 Command loop
+    
     let mut buf = [0u8; 64];
     loop {
         match uart.read(&mut buf, 1000) {
@@ -83,7 +83,7 @@ fn main() {
                         let _ = uart.write(b"Trimmed: ");
                         let _ = uart.write(trimmed.as_bytes());
                         let _ = uart.write(b"\r\n");
-
+                        // Action select
                         match trimmed {
                             "1" => {
                                 let _ = led.set_high();
