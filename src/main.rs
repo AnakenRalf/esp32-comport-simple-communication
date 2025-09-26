@@ -72,14 +72,14 @@ fn main() {
 
                 match str::from_utf8(&buf[..len]) {
                     Ok(cmd) => {
-                        // Debug: Print converted string
+                        
                         let _ = uart.write(b"Converted: ");
                         let _ = uart.write(cmd.as_bytes());
                         let _ = uart.write(b"\r\n");
 
-                        // Process trimmed command
+                        
                         let trimmed = cmd.trim_matches(|c| c == ' ' || c == '\r' || c == '\n');
-                        // Debug: Print trimmed string
+                        
                         let _ = uart.write(b"Trimmed: ");
                         let _ = uart.write(trimmed.as_bytes());
                         let _ = uart.write(b"\r\n");

@@ -12,7 +12,7 @@ ser = serial.Serial(
 )
 
 try:
-    print("Connected to COM3. Type 'on', 'off', 'status', or 'exit'.")
+    print("Connected to COM3.\n Type:\n 'on' - for led ON,\n 'off' - for led OFF,\n 'status' - get current LED state,\n 'exit' - close communication.")
     print("Press Enter to send. Responses from ESP32 will be shown.")
 
     # Clear initial buffer and read boot messages
